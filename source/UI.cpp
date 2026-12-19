@@ -222,6 +222,8 @@ namespace UI
 		ImGuiMCP::SeparatorText(strings::TR("ALIO_ReqHeader", "Lock requirements"));
 		ImGuiMCP::Toggle(strings::TR("ALIO_ReqEnabled", "Require a Lockpicking skill per lock level"), &requirements::enabled);
 		HelpMarker(strings::TR("ALIO_HelpReqEnabled", "On: the table below gates the picking menu. Off: any lock can be tried, as in vanilla."));
+		// The skill the table reads, by the name the game shows, when it is not Lockpicking (chosen on the General page).
+		if (Locks::LockSkill() != RE::ActorValue::kLockpicking) { ImGuiMCP::Text("%s: %s", strings::TR("ALIO_LockSkillHeader", "Lock skill"), Locks::LockSkillName()); }
 		TierTable("pick", requirements::pick, Locks::LockSkill() == RE::ActorValue::kLockpicking ? strings::TR("ALIO_SkillLockpicking", "Lockpicking") : Locks::LockSkillName());
 		ImGuiMCP::SeparatorText(strings::TR("ALIO_AutoPickHeader", "Auto pick"));
 		ImGuiMCP::Toggle(strings::TR("ALIO_AutoPick", "Open locks without the minigame"), &requirements::autoPick);
