@@ -15,6 +15,9 @@ Rule 61: this mod's own history, kept beside the code it describes.
 ### Changed
 - Built without link-time optimisation (Bitdefender on VirusTotal flags DLLs built with it); no change to how the mod works.
 
+### Fixed
+- The message shown when your skill is too low for a lock names the skill that was checked (for example Security with Hand to Hand), not always Lockpicking.
+
 ## 1.1.1 - 2026-11-03 - untested
 
 ### Fixed

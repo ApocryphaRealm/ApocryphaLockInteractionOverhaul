@@ -250,9 +250,9 @@ namespace Locks
 				if (settings::requirements::enabled && !v.allowed)
 				{
 					HideLockpickingMenu();
-					logger::info("refused: {} lock on {} needs Lockpicking {}, the player has {}", TierName(info.tier), info.name, v.needed, v.have);
+					logger::info("refused: {} lock on {} needs {} {}, the player has {}", TierName(info.tier), info.name, LockSkillName(), v.needed, v.have);
 					SetLastEvent(std::format("refused to pick the {} lock on {} ({} of {})", TierName(info.tier), info.name, v.have, v.needed));
-					Notify(std::format("Your Lockpicking of {} is not enough for this {} lock - it needs {}.", v.have, TierName(info.tier), v.needed));
+					Notify(std::format("Your {} of {} is not enough for this {} lock - it needs {}.", LockSkillName(), v.have, TierName(info.tier), v.needed));
 					return RE::BSEventNotifyControl::kContinue;
 				}
 				if (settings::requirements::autoPick)
@@ -631,7 +631,7 @@ namespace Locks
 		const Verdict v = CanPick(info);
 		if (!v.allowed)
 		{
-			Notify(std::format("Your Lockpicking of {} is not enough for this {} lock - it needs {}.", v.have, TierName(info.tier), v.needed));
+			Notify(std::format("Your {} of {} is not enough for this {} lock - it needs {}.", LockSkillName(), v.have, TierName(info.tier), v.needed));
 			return false;
 		}
 		const bool unbreakable = HasPerk(kPerkUnbreakable);
