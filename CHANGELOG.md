@@ -12,6 +12,9 @@ Rule 61: this mod's own history, kept beside the code it describes.
 ### Added
 - Lock skill setting (General page, uLockSkill): picking can use Pickpocket instead of Lockpicking. Auto switches to Pickpocket when Hand to Hand (HandtoHand.esp) is loaded, since it moves the lock perks there as Security; the requirement table shows the skill's in-game name
 
+### Changed
+- Built without link-time optimisation (Bitdefender on VirusTotal flags DLLs built with it); no change to how the mod works.
+
 ## 1.1.1 - 2026-11-03 - untested
 
 ### Fixed
